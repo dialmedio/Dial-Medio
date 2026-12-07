@@ -1,0 +1,172 @@
+---
+/**
+ * dialmedio.org/martin (dic 2026): página de enlaces de Martín Perea, a donde lleva el QR
+ * de su tarjeta (scripts/tarjeta). Página suelta, sin la cabecera del sitio: las tres casas
+ * (Dial, RED Quynza, Fototoma), WhatsApp, correo y contacto para guardar (public/martin).
+ */
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import { Image } from 'astro:assets';
+import foto from '../content/equipo/martin-perea-tobon.jpg';
+import sitio from '../data/sitio.json';
+
+const wa = `https://wa.me/${sitio.whatsapp.numero}?text=${encodeURIComponent('Hola, Martín. Nos conocimos y tengo tu tarjeta.')}`;
+
+const casas = [
+  {
+    clase: 'dial',
+    logo: '/martin/dial-medio.svg',
+    nombre: 'Dial Medio',
+    alto: 34,
+    rol: 'Dirección general',
+    texto: 'Productora audiovisual: campañas, publicidad, videoclips, eventos y documental.',
+    url: 'https://dialmedio.org',
+    visible: 'dialmedio.org',
+    redes: [
+      { nombre: 'Instagram', url: 'https://www.instagram.com/dialmedio/' },
+      { nombre: 'YouTube', url: 'https://www.youtube.com/@Dialmedio' },
+      { nombre: 'TikTok', url: 'https://www.tiktok.com/@dialmedio' },
+    ],
+  },
+  {
+    clase: 'quynza',
+    logo: '/martin/red-quynza.png',
+    nombre: 'RED Quynza',
+    alto: 44,
+    rol: 'Centro de Pensamiento Digital',
+    texto: 'Más de 80 investigadores de 25 universidades que estudian la violencia urbana y la paz en las ciudades de Colombia.',
+    url: 'https://redquynza.org',
+    visible: 'redquynza.org',
+    redes: [
+      { nombre: 'Instagram', url: 'https://www.instagram.com/redquynza/' },
+      { nombre: 'YouTube', url: 'https://www.youtube.com/@REDQuynza' },
+      { nombre: 'TikTok', url: 'https://www.tiktok.com/@red.quynza' },
+    ],
+  },
+  {
+    clase: 'fototoma',
+    logo: '/martin/fototoma.svg',
+    nombre: 'Fototoma Producciones',
+    alto: 30,
+    rol: 'Codirección',
+    texto: 'Música original y diseño sonoro para cine, publicidad y medios.',
+    url: 'https://fototomaproducciones.com',
+    visible: 'fototomaproducciones.com',
+    redes: [],
+  },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Martín Perea · Dial, RED Quynza y Fototoma</title>
+    <meta name="description" content="Martín Perea Tobón, realizador audiovisual y músico de Bogotá. Enlaces a Dial Medio, RED Quynza y Fototoma Producciones." />
+    <meta property="og:title" content="Martín Perea" />
+    <meta property="og:description" content="Dial Medio · RED Quynza · Fototoma Producciones" />
+    <meta property="og:image" content="https://dialmedio.org/og.jpg" />
+    <meta name="theme-color" content="#F4EEE5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://dialmedio.org/martin" />
+  </head>
+  <body>
+    <main>
+      <header class="quien">
+        <Image src={foto} alt="Martín Perea" width={240} height={240} class="foto" loading="eager" />
+        <h1>Martín Perea <em>Tobón</em></h1>
+        <p class="oficio">Realizador audiovisual y músico · Bogotá</p>
+        <div class="acciones">
+          <a class="boton tinta" href={wa} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+          <a class="boton" href="/martin/martin-perea.vcf" download>Guardar contacto</a>
+        </div>
+      </header>
+
+      <p class="rotulo"><i></i>Dónde trabajo</p>
+
+      <ul class="casas">
+        {casas.map((c) => (
+          <li class={`casa ${c.clase}`}>
+            <a class="principal" href={c.url} target="_blank" rel="noopener">
+              <img src={c.logo} alt={c.nombre} style={`height:${c.alto}px`} />
+              <span class="rol">{c.rol}</span>
+              <span class="texto">{c.texto}</span>
+              <span class="ir">{c.visible} <b aria-hidden="true">→</b></span>
+            </a>
+            {c.redes.length > 0 && (
+              <p class="redes">
+                {c.redes.map((r) => <a href={r.url} target="_blank" rel="noopener">{r.nombre}</a>)}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <footer>
+        <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+        <span>{sitio.whatsapp.visible}</span>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --tinta: #1f1c19;
+    --papel: #f4eee5;
+    --fibra: #ebe3d6;
+    --luz: #d4512e;
+    --teal: #03bec0;
+    --sol: #c98a2b;
+    --gris: #6f675d;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--papel); }
+  body {
+    margin: 0;
+    color: var(--tinta);
+    font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    font-stretch: 94%;
+    font-size: 17px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .30 0 0 0 0 .23 0 0 0 0 .15 0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  }
+  main { max-width: 500px; margin: 0 auto; padding: 44px 20px 40px; }
+  a { color: inherit; }
+
+  .quien { text-align: center; }
+  .foto { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; display: block; margin: 0 auto 18px; box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px rgba(31, 28, 25, .25); }
+  h1 { font: 400 44px/1 'Instrument Serif', Georgia, serif; letter-spacing: -.01em; margin: 0; }
+  h1 em { font-style: italic; }
+  .oficio { margin: 10px 0 22px; color: var(--gris); }
+  .acciones { display: grid; gap: 10px; }
+  .boton { display: block; padding: 14px 18px; border: 1.5px solid var(--tinta); text-decoration: none; font-weight: 600; font-size: 16px; transition: background .2s, color .2s, border-color .2s; }
+  .boton.tinta { background: var(--tinta); color: var(--papel); }
+  .boton:hover { background: var(--luz); border-color: var(--luz); color: var(--papel); }
+
+  .rotulo { margin: 40px 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .rotulo i { width: 8px; height: 8px; border-radius: 50%; background: var(--luz); }
+
+  .casas { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .casa { background: rgba(255, 255, 255, .45); border: 1px solid rgba(31, 28, 25, .18); border-top: 4px solid var(--acento); }
+  .casa.dial { --acento: var(--luz); }
+  .casa.quynza { --acento: var(--teal); }
+  .casa.fototoma { --acento: var(--tinta); }
+  .principal { display: grid; gap: 6px; padding: 20px 20px 18px; text-decoration: none; }
+  .principal img { display: block; width: auto; max-width: 100%; margin-bottom: 8px; }
+  .rol { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+  .texto { font-size: 16px; }
+  .ir { margin-top: 4px; font-weight: 600; }
+  .ir b { display: inline-block; transition: transform .2s; }
+  .principal:hover .ir b { transform: translateX(4px); }
+  .principal:hover .ir { color: var(--acento); }
+  .casa.fototoma .principal:hover .ir { color: var(--sol); }
+  .redes { margin: 0; padding: 12px 20px 14px; border-top: 1px solid rgba(31, 28, 25, .12); display: flex; gap: 18px; font-size: 14.5px; }
+  .redes a { text-decoration: none; border-bottom: 1px solid rgba(31, 28, 25, .35); }
+  .redes a:hover { border-color: var(--acento); color: var(--acento); }
+
+  footer { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 14.5px; color: var(--gris); }
+</style>
