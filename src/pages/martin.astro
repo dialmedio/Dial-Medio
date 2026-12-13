@@ -1,17 +1,76 @@
 ---
 /**
- * dialmedio.org/martin (dic 2026): página de enlaces de Martín Perea, a donde lleva el QR
- * de su tarjeta (scripts/tarjeta). Página suelta, sin la cabecera del sitio: las tres casas
- * (Dial, RED Quynza, Fototoma), WhatsApp, correo y contacto para guardar (public/martin).
+ * dialmedio.org/martin: portafolio de Martín Perea (12 dic 2026) y, a la vez, la página a la que lleva el QR de su
+ * tarjeta (scripts/tarjeta, 7 dic). Página suelta, sin la cabecera del sitio.
+ * Arriba el reel 2026 (public/martin/reel-2026-av1.mp4 y reel-2026.mp4, H.264 de respaldo; cada uno por debajo de
+ * 25 MB, el tope por archivo de Cloudflare). El reel sale de D:/AA Dialmedio/Portafolio/_Montaje/reel4.py.
+ * Después contacto, los tres oficios, el trabajo por tipo (las mismas obras y notas que /servicios) y las tres casas.
+ * Los videos de YouTube cargan solo al hacer clic (miniatura y botón).
  */
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/bricolage-grotesque/standard.css';
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import foto from '../content/equipo/martin-perea-tobon.jpg';
 import sitio from '../data/sitio.json';
+import { PAZ_JORDAN } from '../lib/paz';
+import { RECAPS } from '../lib/eventos';
 
-const wa = `https://wa.me/${sitio.whatsapp.numero}?text=${encodeURIComponent('Hola, Martín. Nos conocimos y tengo tu tarjeta.')}`;
+const wa = `https://wa.me/${sitio.whatsapp.numero}?text=${encodeURIComponent('Hola, Martín. Vi tu portafolio en dialmedio.org/martin.')}`;
+
+type Obra = { titulo: string; nota: string; yt?: string; mp4?: string; poster?: ImageMetadata; ar: number };
+const H = 16 / 9;
+const V = 9 / 16;
+
+const OFICIOS = [
+  { nombre: 'Edición', texto: 'Documental, series y cortes para redes, debates y podcasts en vivo, videoclips.' },
+  { nombre: 'Color', texto: 'De S-Log3 y HLG a un look propio para cada serie. Emparejo cámaras distintas en una misma pieza.' },
+  { nombre: 'Diseño sonoro', texto: 'Música original, mezcla y diseño sonoro con Fototoma Producciones.' },
+];
+
+const GRUPOS: { titulo: string; obras: Obra[] }[] = [
+  {
+    titulo: 'Documental',
+    obras: [
+      { yt: 'qih0jCllBKU', titulo: 'Memorias del terremoto en Pereira. El ruido del tejerse', nota: 'Documental · 2026', ar: H },
+      { yt: '17IYYByXjKk', titulo: 'Currulao y músicas del Pacífico Sur', nota: 'Documental · viaje por el Pacífico colombiano', ar: H },
+      { yt: '9-pppveOQRs', titulo: 'Historia del jazz colombiano en 10 minutos', nota: 'Videoensayo · investigación, dirección y música', ar: H },
+    ],
+  },
+  {
+    titulo: 'Música y diseño sonoro',
+    obras: [
+      { yt: 'ONV3lsPwmPo', titulo: 'Los últimos nómadas de Mongolia', nota: 'Cortometraje documental · música original y diseño sonoro', ar: H },
+      { yt: '6DZmq3vevQ4', titulo: 'Shadow Of The Dragon', nota: 'Música y diseño sonoro para animación', ar: H },
+    ],
+  },
+  {
+    titulo: 'En vivo: debate, podcast y sesiones',
+    obras: [
+      { yt: 'lWeFYIvic5Q', titulo: 'Un progresista de mano dura frente a siete conservadores', nota: 'Debate en vivo · producción y cobertura multicámara', ar: H },
+      { yt: '1z-0Il0n8xE', titulo: 'Lo que la gente quiere es vivir, episodio 1', nota: 'Videopodcast con la RED Quynza', ar: H },
+      { yt: 'L84B5ZGakjY', titulo: 'In-Vitro, sesión en vivo', nota: 'Sesión en vivo · imagen y sonido', ar: H },
+      { yt: 'tt3X0UynmCk', titulo: 'In-Vitro Live Sessions', nota: 'Sesión íntima en nuestro espacio', ar: H },
+    ],
+  },
+  {
+    titulo: 'Videoclips',
+    obras: [
+      { yt: '1PCgmrlsKUQ', titulo: 'Delayn Núñez — Feo Palante', nota: 'Videoclip · rodaje y color', ar: H },
+      { yt: '5lgpy6H5sTU', titulo: 'Arrabal Gentío — Mangorito', nota: 'Videoclip · música, guion y producción', ar: H },
+    ],
+  },
+  {
+    titulo: 'Formatos para redes',
+    obras: [
+      { mp4: PAZ_JORDAN.mp4, poster: PAZ_JORDAN.poster, titulo: PAZ_JORDAN.titulo, nota: 'Serie «¿Qué es la paz?» · reel para Instagram', ar: 1280 / 844 },
+      { mp4: RECAPS[0].mp4, poster: RECAPS[0].poster, titulo: 'Joyce Rivas en el Museo Nacional', nota: 'Recap vertical para redes', ar: V },
+      { mp4: RECAPS[1].mp4, poster: RECAPS[1].poster, titulo: 'Anguley Isaza en el Museo Nacional', nota: 'Recap vertical para redes', ar: V },
+      { yt: '0Uo3wjuU4HU', titulo: '¿El emprendimiento en Colombia es una mentira?', nota: 'Corte vertical para redes', ar: V },
+    ],
+  },
+];
 
 const casas = [
   {
@@ -63,29 +122,85 @@ const casas = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Martín Perea · Dial, RED Quynza y Fototoma</title>
-    <meta name="description" content="Martín Perea Tobón, realizador audiovisual y músico de Bogotá. Enlaces a Dial Medio, RED Quynza y Fototoma Producciones." />
-    <meta property="og:title" content="Martín Perea" />
-    <meta property="og:description" content="Dial Medio · RED Quynza · Fototoma Producciones" />
-    <meta property="og:image" content="https://dialmedio.org/og.jpg" />
+    <title>Martín Perea · Edición, color y diseño sonoro</title>
+    <meta name="description" content="Portafolio de Martín Perea Tobón, Bogotá: reel 2026, documental, series para redes, debates y podcasts en vivo, videoclips, color y diseño sonoro." />
+    <meta property="og:title" content="Martín Perea · Edición, color y diseño sonoro" />
+    <meta property="og:description" content="Reel 2026 y portafolio. Dial Medio · RED Quynza · Fototoma Producciones." />
+    <meta property="og:image" content="https://dialmedio.org/martin/og-martin.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dialmedio.org/martin" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F4EEE5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://dialmedio.org/martin" />
   </head>
   <body>
+    <header class="quien">
+      <Image src={foto} alt="Martín Perea" width={240} height={240} class="foto" loading="eager" />
+      <h1>Martín Perea <em>Tobón</em></h1>
+      <p class="oficio">Edición, color y diseño sonoro · Bogotá</p>
+    </header>
+
+    <section class="reel" aria-label="Reel 2026">
+      <div class="marco">
+        <video controls playsinline preload="metadata" poster="/martin/reel-2026.jpg" width="1920" height="1080">
+          <source src="/martin/reel-2026-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+          <source src="/martin/reel-2026.mp4" type="video/mp4" />
+        </video>
+        <p class="pie-reel"><span>Reel 2026</span><span>1:18 · con sonido</span></p>
+      </div>
+    </section>
+
     <main>
-      <header class="quien">
-        <Image src={foto} alt="Martín Perea" width={240} height={240} class="foto" loading="eager" />
-        <h1>Martín Perea <em>Tobón</em></h1>
-        <p class="oficio">Realizador audiovisual y músico · Bogotá</p>
-        <div class="acciones">
-          <a class="boton tinta" href={wa} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
-          <a class="boton" href="/martin/martin-perea.vcf" download>Guardar contacto</a>
-        </div>
-      </header>
+      <div class="acciones">
+        <a class="boton tinta" href={wa} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+        <a class="boton" href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+        <a class="boton" href="/martin/martin-perea.vcf" download>Guardar contacto</a>
+      </div>
 
-      <p class="rotulo"><i></i>Dónde trabajo</p>
+      <ul class="oficios">
+        {OFICIOS.map((o) => (
+          <li>
+            <h2>{o.nombre}</h2>
+            <p>{o.texto}</p>
+          </li>
+        ))}
+      </ul>
 
+      {GRUPOS.map((g) => (
+        <section class="grupo">
+          <h2 class="rotulo">{g.titulo}</h2>
+          <div class:list={['tira', { mixta: g.obras.some((o) => o.ar < 1.2), cuatro: g.obras.length === 4 && g.obras.every((o) => o.ar > 1.2) }]}>
+            {g.obras.map((o) => (
+              <figure class:list={['obra', { ancha: o.ar > 1.2 }]} style={`--ar:${o.ar.toFixed(4)}`}>
+                {o.yt ? (
+                  <button type="button" class="yt" data-yt={o.yt} aria-label={`Reproducir: ${o.titulo}`} style={`aspect-ratio:${o.ar.toFixed(4)}`}>
+                    <img
+                      src={`https://i.ytimg.com/vi/${o.yt}/${o.ar < 1 ? 'hqdefault' : 'maxresdefault'}.jpg`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      data-respaldo={`https://i.ytimg.com/vi/${o.yt}/hqdefault.jpg`}
+                    />
+                    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+                  </button>
+                ) : (
+                  <video controls playsinline preload="none" poster={o.poster?.src} style={`aspect-ratio:${o.ar.toFixed(4)}`} aria-label={o.titulo}>
+                    <source src={o.mp4} type="video/mp4" />
+                  </video>
+                )}
+                <figcaption>
+                  <b>{o.titulo}</b>
+                  <span>{o.nota}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <h2 class="rotulo casas-rotulo">Dónde trabajo</h2>
       <ul class="casas">
         {casas.map((c) => (
           <li class={`casa ${c.clase}`}>
@@ -109,6 +224,33 @@ const casas = [
         <span>{sitio.whatsapp.visible}</span>
       </footer>
     </main>
+
+    <script>
+      // YouTube solo al hacer clic; miniatura de respaldo si la grande no existe.
+      document.querySelectorAll<HTMLImageElement>('.yt img[data-respaldo]').forEach((img) => {
+        const cambiar = () => {
+          if (img.dataset.respaldo && img.src !== img.dataset.respaldo) img.src = img.dataset.respaldo;
+        };
+        img.addEventListener('error', cambiar);
+        if (img.complete && img.naturalWidth > 0 && img.naturalWidth < 200) cambiar(); // YouTube responde 120 px si no hay
+        img.addEventListener('load', () => { if (img.naturalWidth < 200) cambiar(); });
+      });
+      document.querySelectorAll<HTMLButtonElement>('.yt').forEach((b) => {
+        b.addEventListener('click', () => {
+          const f = document.createElement('iframe');
+          f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+          f.title = b.getAttribute('aria-label') ?? 'Video';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          f.style.aspectRatio = b.style.aspectRatio;
+          f.className = 'yt-frame';
+          b.replaceWith(f);
+        });
+      });
+      // Un solo video a la vez.
+      const videos = [...document.querySelectorAll('video')];
+      videos.forEach((v) => v.addEventListener('play', () => videos.forEach((o) => o !== v && o.pause())));
+    </script>
   </body>
 </html>
 
@@ -116,7 +258,7 @@ const casas = [
   :root {
     --tinta: #1f1c19;
     --papel: #f4eee5;
-    --fibra: #ebe3d6;
+    --carbon: #141210;
     --luz: #d4512e;
     --teal: #03bec0;
     --sol: #c98a2b;
@@ -134,28 +276,65 @@ const casas = [
     -webkit-font-smoothing: antialiased;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .30 0 0 0 0 .23 0 0 0 0 .15 0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
   }
-  main { max-width: 500px; margin: 0 auto; padding: 44px 20px 40px; }
   a { color: inherit; }
 
-  .quien { text-align: center; }
-  .foto { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; display: block; margin: 0 auto 18px; box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px rgba(31, 28, 25, .25); }
-  h1 { font: 400 44px/1 'Instrument Serif', Georgia, serif; letter-spacing: -.01em; margin: 0; }
+  .quien { text-align: center; padding: 44px 20px 26px; }
+  .foto { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; display: block; margin: 0 auto 16px; box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px rgba(31, 28, 25, .25); }
+  h1 { font: 400 clamp(40px, 6vw, 60px)/1 'Instrument Serif', Georgia, serif; letter-spacing: -.01em; margin: 0; }
   h1 em { font-style: italic; }
-  .oficio { margin: 10px 0 22px; color: var(--gris); }
-  .acciones { display: grid; gap: 10px; }
-  .boton { display: block; padding: 14px 18px; border: 1.5px solid var(--tinta); text-decoration: none; font-weight: 600; font-size: 16px; transition: background .2s, color .2s, border-color .2s; }
+  .oficio { margin: 10px 0 0; color: var(--gris); font-size: 18px; }
+
+  .reel { background: var(--carbon); padding: clamp(14px, 3vw, 36px) clamp(0px, 3vw, 36px) clamp(12px, 2vw, 22px); }
+  .marco { max-width: 1180px; margin: 0 auto; }
+  .reel video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+  .pie-reel { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; padding: 0 14px; color: #b9afa3; font-size: 14px; letter-spacing: .04em; }
+  .pie-reel span:first-child { color: #efe7dc; font-weight: 600; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 26px 20px 48px; }
+
+  .acciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .boton { display: block; text-align: center; padding: 14px 18px; border: 1.5px solid var(--tinta); text-decoration: none; font-weight: 600; font-size: 16px; overflow-wrap: anywhere; transition: background .2s, color .2s, border-color .2s; }
   .boton.tinta { background: var(--tinta); color: var(--papel); }
   .boton:hover { background: var(--luz); border-color: var(--luz); color: var(--papel); }
 
-  .rotulo { margin: 40px 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
-  .rotulo i { width: 8px; height: 8px; border-radius: 50%; background: var(--luz); }
+  .oficios { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 1px solid rgba(31, 28, 25, .22); padding-top: 22px; }
+  .oficios h2 { font: 400 34px/1.05 'Instrument Serif', Georgia, serif; margin: 0 0 8px; }
+  .oficios p { margin: 0; color: #3f3a34; font-size: 16px; }
 
-  .casas { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .casa { background: rgba(255, 255, 255, .45); border: 1px solid rgba(31, 28, 25, .18); border-top: 4px solid var(--acento); }
+  .rotulo { margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+  .grupo { margin-top: 52px; }
+
+  /* Tira de obras: horizontales en filas parejas; si hay verticales, todas a la misma altura (ancho según proporción). */
+  .tira { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px 16px; align-items: start; }
+  .tira.cuatro { grid-template-columns: repeat(2, 1fr); }
+  .tira.mixta { display: flex; flex-wrap: wrap; }
+  .tira.mixta .obra { flex: 1 1 calc(50% - 8px); }
+  .tira.mixta .obra.ancha { flex-basis: 100%; }
+  @media (max-width: 759px) { .tira.mixta .obra:not(.ancha) { max-width: calc(50% - 8px); } }
+  @media (min-width: 760px) {
+    .tira.mixta { flex-wrap: nowrap; }
+    .tira.mixta .obra, .tira.mixta .obra.ancha { flex: var(--ar) 1 0; }
+  }
+  .obra { margin: 0; min-width: 0; display: grid; gap: 10px; align-content: start; }
+  .obra video, .yt, .yt-frame { display: block; width: 100%; height: auto; background: #0f0d0c; border: 0; }
+  .obra video { object-fit: cover; }
+  .yt { all: unset; position: relative; display: grid; place-items: center; width: 100%; overflow: hidden; background: #0f0d0c; cursor: pointer; }
+  .yt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .yt:hover img { transform: scale(1.03); }
+  .yt:focus-visible { outline: 2px solid var(--luz); outline-offset: 3px; }
+  .play { position: relative; z-index: 1; width: 64px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: rgba(20, 18, 16, .72); color: #f4eee5; transition: background .2s; }
+  .play svg { width: 26px; margin-left: 3px; }
+  .yt:hover .play { background: var(--luz); }
+  .obra figcaption { display: grid; gap: 3px; font-size: 14.5px; line-height: 1.4; color: var(--gris); }
+  .obra figcaption b { color: var(--tinta); font-weight: 600; font-size: 15.5px; }
+
+  .casas-rotulo { margin-top: 64px; }
+  .casas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .casa { background: rgba(255, 255, 255, .45); border: 1px solid rgba(31, 28, 25, .18); border-top: 4px solid var(--acento); display: flex; flex-direction: column; }
   .casa.dial { --acento: var(--luz); }
   .casa.quynza { --acento: var(--teal); }
   .casa.fototoma { --acento: var(--tinta); }
-  .principal { display: grid; gap: 6px; padding: 20px 20px 18px; text-decoration: none; }
+  .principal { display: grid; gap: 6px; padding: 20px 20px 18px; text-decoration: none; flex: 1; align-content: start; }
   .principal img { display: block; width: auto; max-width: 100%; margin-bottom: 8px; }
   .rol { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
   .texto { font-size: 16px; }
@@ -168,5 +347,13 @@ const casas = [
   .redes a { text-decoration: none; border-bottom: 1px solid rgba(31, 28, 25, .35); }
   .redes a:hover { border-color: var(--acento); color: var(--acento); }
 
-  footer { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 14.5px; color: var(--gris); }
+  footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 14.5px; color: var(--gris); }
+
+  @media (max-width: 759px) {
+    .acciones { grid-template-columns: 1fr; }
+    .oficios { grid-template-columns: 1fr; gap: 18px; }
+    .tira, .tira.cuatro { grid-template-columns: 1fr; }
+    .casas { grid-template-columns: 1fr; }
+    .pie-reel { padding: 0 14px; }
+  }
 </style>
